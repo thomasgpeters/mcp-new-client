@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MCP Angular Client</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  
+  <!-- Client-side only meta tags -->
+  <meta name="description" content="MCP Client Executor - Convert natural language to tool execution via MCP servers">
+  <meta name="author" content="Your Name">
+  <meta name="robots" content="index, follow">
+  
+  <!-- No SSR related meta tags or hydration hints -->
+  
+  <!-- Optional: Add loading styles for better UX -->
+  <style>
+    /* Loading spinner for initial app load */
+    .app-loading {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .app-loading .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    .app-loading .text {
+      margin-left: 20px;
+      color: #333;
+      font-size: 18px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Hide loading once Angular boots */
+    app-root:not(:empty) + .app-loading {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Angular app root -->
+  <app-root></app-root>
+  
+  <!-- Optional: Loading indicator for slow connections -->
+  <div class="app-loading">
+    <div class="spinner"></div>
+    <div class="text">Loading MCP Client...</div>
+  </div>
+  
+  <!-- Client-side only environment -->
+  <script>
+    // Global configuration for client-side only execution
+    window.CLIENT_SIDE_ONLY = true;
+    
+    // Optional: Log environment info
+    console.log('MCP Angular Client - Client-side only mode');
+  </script>
+</body>
+</html>

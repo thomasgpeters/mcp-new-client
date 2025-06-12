@@ -1,0 +1,16 @@
+{
+  "servers": [
+    {
+      "name": "api-logic-server",
+      "description": "API Logic Server - JSON:API endpoint for customer data",
+      "schema_url": "http://localhost:5656/.well-known/mcp.json",
+      "base_url": "http://localhost:5656/api"
+    },
+    {
+      "name": "test-server",
+      "description": "Test Server - Mock JSON:API for development",
+      "schema_url": "http://localhost:3000/api/schema",
+      "base_url": "http://localhost:3000/api"
+    }
+  ]
+}
